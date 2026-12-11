@@ -222,7 +222,7 @@ Start a new session in your project. Ask:
 > or run its workflow.
 
 Expect `explore-ideas`, `shape-spec`, `plan-work`, `execute-plan`,
-`execute-plan-with-subagents`, `research-topic`, `maintain-agents-md`, `five-whys`, `deepen-task`, `advise-next` and `review-code`,
+`execute-plan-with-subagents`, `research-topic`, `maintain-agents-md`, `five-whys`, `deepen-task`, `advise-next`, `review-code` and `maintain-project-skills`,
 and a summary showing that plan-work was read. If you installed only one skill, expect
 only that skill. Check that referenced files can be opened from the installed bundle.
 Discovery and loading do not establish that every workflow works in that harness.
@@ -275,6 +275,13 @@ Review-code reviews the code from several angles against its bundled references,
 every finding against the code and writes one review document under `docs/reviews/`. It
 changes no code, tests or configuration and runs existing tools only when their side effects
 are known and local. Without a subagent tool it runs the angles in turn and says so.
+
+To capture a workflow as a project skill, ask:
+
+> Use maintain-project-skills to turn the release steps we just did into a project skill.
+
+Maintain-project-skills drafts the skill from what ran in the session and shows the location,
+files and check results. It writes nothing until you approve and never commits.
 
 ## Troubleshooting
 

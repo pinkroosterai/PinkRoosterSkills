@@ -1,7 +1,7 @@
 {
   "name": "pinkrooster-skills",
-  "version": "0.11.1",
-  "description": "Portable skills to explore, shape, plan, execute, research, diagnose, deepen, advise and review: explore-ideas, shape-spec, plan-work, execute-plan (inline), execute-plan-with-subagents, research-topic, maintain-agents-md, five-whys, deepen-task, advise-next and review-code.",
+  "version": "0.12.0",
+  "description": "Portable skills to explore, shape, plan, execute, research, diagnose, deepen, advise, review and capture workflows: explore-ideas, shape-spec, plan-work, execute-plan (inline), execute-plan-with-subagents, research-topic, maintain-agents-md, five-whys, deepen-task, advise-next, review-code and maintain-project-skills.",
   "author": "pinkroosterai",
   "license": "MIT",
   "homepage": "https://github.com/pinkroosterai/PinkRoosterSkills",

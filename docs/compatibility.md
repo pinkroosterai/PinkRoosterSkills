@@ -356,3 +356,12 @@ with concrete command invocations.
 Mechanical checks passed: all ten skills and package metadata, checker regressions (including
 rejection of missing advise-next), the 61 standalone validator fixtures, 14 execution fixture
 contracts, 6 diagnostic fixture contracts, and 5 advise-next fixture contracts.
+
+## maintain-project-skills
+
+Checked 2026-12-11 on Linux. Adds the `maintain-project-skills` skill, its references and its
+read-only `scripts/check-skill.sh`; the package now distributes twelve skills. The bundled
+check passes on every skill in this repository and rejects a fixture with a mismatched name, a
+missing reference and a Bash syntax error. No harness session has yet exercised the
+self-started proposal, the approval gate or writing into `.claude/skills/` or
+`.agents/skills/`; the three new eval cases cover the approval gate in Claude Code only.

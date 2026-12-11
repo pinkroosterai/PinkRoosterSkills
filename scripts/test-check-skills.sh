@@ -56,6 +56,9 @@ mv "$scratch/advise-next.saved" skills/advise-next
 mv skills/review-code "$scratch/review-code.saved"
 expect_failure 'missing packaged review-code skill'
 mv "$scratch/review-code.saved" skills/review-code
+mv skills/maintain-project-skills "$scratch/maintain-project-skills.saved"
+expect_failure 'missing packaged maintain-project-skills skill'
+mv "$scratch/maintain-project-skills.saved" skills/maintain-project-skills
 restore() { cp "$repo/skills/plan-work/SKILL.md" skills/plan-work/SKILL.md; }
 
 sed -i 's/^name: plan-work$/name: plan-works/' skills/plan-work/SKILL.md

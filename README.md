@@ -4,7 +4,7 @@
 
 # PinkRoosterSkills
 
-**Eleven portable agent skills: explore ideas, shape a spec, plan the work, execute inline or with phase workers, build a research corpus, keep AGENTS.md lean, diagnose root causes, deepen tasks, advise next steps, and review a codebase.**
+**Twelve portable agent skills: explore ideas, shape a spec, plan the work, execute inline or with phase workers, build a research corpus, keep AGENTS.md lean, diagnose root causes, deepen tasks, advise next steps, review a codebase, and capture repeatable workflows as project skills.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent-Skills-ec4899)](https://agentskills.io/specification)
@@ -50,6 +50,7 @@ executor also requires working subagent tools. User instructions and project rul
 | Setting up or cleaning agent instruction files under a strict 200-line budget | [maintain-agents-md](skills/maintain-agents-md/SKILL.md) | High-signal, unbloated `AGENTS.md` and `CLAUDE.md` shim |
 | Wondering what to work on next, returning to a codebase, or needing triage | [advise-next](skills/advise-next/SKILL.md) | Prioritized 1–5 next steps and skill recommendations |
 | A codebase or module whose design and code quality you want reviewed, not a diff | [review-code](skills/review-code/SKILL.md) | Validated review document in `docs/reviews/` |
+| A project workflow you keep repeating, or a project skill that just proved wrong | [maintain-project-skills](skills/maintain-project-skills/SKILL.md) | New or updated project skill, written only after you approve |
 
 ## Install
 
@@ -106,6 +107,7 @@ ambiguous. A handoff names the next step without automatically running it.
 | [maintain-agents-md](skills/maintain-agents-md/SKILL.md) | Create or update AGENTS.md (plus a CLAUDE.md shim) by exploring and interviewing, kept within 200 lines and pruned of stale lines | `AGENTS.md`, `CLAUDE.md` |
 | [advise-next](skills/advise-next/SKILL.md) | Diagnose project state and lifecycle stage, advising 1 to 5 prioritized next steps | Advisory report in conversation |
 | [review-code](skills/review-code/SKILL.md) | Review a codebase or path from several angles against bundled references, validating every finding before it is reported | `docs/reviews/<date>-<scope>.md` |
+| [maintain-project-skills](skills/maintain-project-skills/SKILL.md) | Capture a repeatable workflow as a project skill, or fold session lessons into one, after your approval | `.claude/skills/<name>/` or `.agents/skills/<name>/` |
 
 ---
 
@@ -253,6 +255,20 @@ Review a whole codebase, or a path within it, from several angles and keep only 
   5. *Write & Report:* Writes one review document and reports the headline findings, then stops.
 - **Artifacts & Handoffs:** Produces `docs/reviews/<date>-<scope>.md` (never overwriting an earlier review), committed alone when the path is tracked. Hand off to `/plan-work` to plan the fixes, or apply a few directly.
 - **Invocation:** `/review-code`, `/review-code src/billing`, `/review-code high src/api security`, or `/review-code low`
+
+### Maintain project skills
+
+Capture a workflow the project keeps repeating as a project skill, or fix an existing project skill with what a session taught.
+
+- **Why use it:** Lessons learned mid-session vanish when the session ends, and agents redo multi-step project workflows from scratch each time. `maintain-project-skills` turns a repeated workflow into a project-scoped skill (SKILL.md with scripts and references when they earn their place) and folds corrections back into the skill that got them wrong. It is usually started by the agent itself at a natural stop, and it always asks before changing anything, even when you typed its name.
+- **Workflow:**
+  1. *Choose the mode:* Create, update, or route a plain project fact to `maintain-agents-md`.
+  2. *Inventory:* Reads the project skills in `.claude/skills/` and `.agents/skills/` and leaves installer-managed skills alone.
+  3. *Test & Draft:* Keeps only candidates that are repeatable and non-obvious, or real lessons; drafts the skill from what actually ran, pitfalls included.
+  4. *Propose:* Shows the location, file tree, full files or `-`/`+` diffs and check results, then waits for your yes.
+  5. *Apply & Check:* Writes exactly what you approved and runs its bundled skill check. Never commits.
+- **Artifacts & Handoffs:** Produces or updates `.claude/skills/<name>/` or `.agents/skills/<name>/` (or both, via a symlink, if you choose). Commit the result yourself.
+- **Invocation:** `/maintain-project-skills`, `/maintain-project-skills create release the docs site`, or `/maintain-project-skills update deploy-staging the migrate step needs --wait`
 
 ---
 

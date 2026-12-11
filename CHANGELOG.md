@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.12.0 — 2026-12-11
+
+- Add `maintain-project-skills`: creates a project-scoped skill (SKILL.md with optional scripts
+  and reference files) for a repeatable workflow, or updates an existing project skill with
+  lessons learned in the session. It is meant to be started by the model at a natural stop,
+  and it always shows its proposal and waits for approval before writing, even when invoked
+  by name. It never commits.
+- Project facts without a workflow are routed to `maintain-agents-md`; installer-managed,
+  plugin and user-level skills are never edited.
+- New skills go in the running harness's project directory (`.claude/skills/` or
+  `.agents/skills/`) unless the project already uses one; the proposal offers the other
+  directory or both through a symlink.
+- Bundle `scripts/check-skill.sh`, a read-only check of a skill folder's frontmatter, size,
+  referenced files and Bash syntax, and add the skill to every package and catalog.
+
 ## 0.11.1 — 2026-11-21
 
 - `deepen-task` no longer drifts into performing the task. A read-only boundary near the top
